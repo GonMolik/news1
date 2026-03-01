@@ -1,0 +1,16 @@
+<form method="get">
+    {{ filter.form.as_p }}
+    <button type="submit">Найти</button>
+</form>
+
+<div class="results">
+    {% for news in filter.qs %}
+        <div class="news-item">
+            <h3>{{ news.title }}</h3>
+            <p>{{ news.content|truncatewords:30 }}</p>
+            <small>Автор: {{ news.author }}, Дата: {{ news.created_at|date:"d.m.Y" }}</small>
+        </div>
+    {% empty %}
+        <p>Новости не найдены.</p>
+    {% endfor %}
+</div>
